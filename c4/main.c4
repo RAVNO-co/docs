@@ -1,0 +1,104 @@
+// Tutorial:
+// https://likec4.dev/tutorial/
+
+specification {
+  element actor
+  element system
+  element contex
+  element container
+  element component
+  element code
+
+  tag ui {
+    color #33B074
+  }
+  tag version1 {
+    color #D6409F
+  }
+  tag warn
+}
+
+model {
+  customer = actor 'Customer' {
+    description 'The regular customer of the system'
+  }
+
+  saas = system 'Our SaaS' {
+    #version1
+
+    container ui 'Frontend' {}
+    container backend 'Backend Services' {
+      component users {
+        description 'src/users'
+      } // currentry this is core
+      component messages {
+        description 'src/messages'
+      }
+      component receipts {
+        description 'src/receipts'
+
+        code domain {}
+        code application {
+          description 'Use cases (business logic)'
+        }
+        code adapters {
+           description 'Implementations of interfaces in applciaiton/common'
+        }
+        code presentation {
+          description 'API endpoints'
+        }
+      } // currentry this is core
+
+    }
+
+    container lab 'ML metrics lab'{
+      description 'src/metrics'
+    }
+
+    container queue 'Message Queue' {}
+    container s3 'Object storage'
+    container db 'Application Database'{}
+    container checkpoints_db 'Checkpoints Database'{}
+
+    container langfuse 'LangFuse' {}
+    container sentry 'Sentry' {}
+
+
+    ui -> backend 'Fetches info vie REST API\nExchange messages via WebSockets'
+    ui -> s3 'Downloads/Uploads files via HTTP'
+
+    backend -> db 'Fetch/Save applicaitons data'
+    backend -> checkpoints_db 'Fetch/Save agent state'
+    backend -> s3 'Requests presigned links via HTTP S3 api'
+    backend -> queue 'Exchange messages via AMQP'
+    backend -> sentry 'Sends traces'
+    backend -> langfuse 'Sends traces'
+
+    lab -> langfuse 'Fetch/Save datasets/experiments'
+  }
+
+  // Customer uses the UI
+  customer -> ui 'opens in browser'
+  customer -> saas 'enjoys our product'
+}
+
+views {
+
+  view index {
+    title 'Landscape view'
+
+    include *
+  }
+
+  view saas of saas {
+    include *
+
+    style * {
+      opacity 25%
+    }
+    style customer {
+      color muted
+    }
+  }
+
+}
