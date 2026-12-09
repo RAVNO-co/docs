@@ -1,6 +1,3 @@
-// Tutorial:
-// https://likec4.dev/tutorial/
-
 specification {
   element actor
   element system
@@ -23,31 +20,70 @@ model {
     description 'The regular customer of the system'
   }
 
-  saas = system 'Our SaaS' {
-    #version1
-
+  application = system 'Web application' {
     container ui 'Frontend' {}
-    container backend 'Backend Services' {
-      component users {
-        description 'src/users'
-      } // currentry this is core
-      component messages {
-        description 'src/messages'
+    container backend 'Backend' {
+      component core {
+        summary 'src/core/'
+        description '''
+          **Contains**
+          - commonly used ports and adapter
+            - transaction manager
+            - abstract interactor
+            - user id provider
+          - project settings
+          - DI pipeline
+          - global asgi app
+        '''
       }
-      component receipts {
-        description 'src/receipts'
+      component users { // currentry this is core
+        summary 'src/users/'
+        description '''
+          > **Note:** "user related" is umbrella term that collects authentication and user profiles
+
+          **Contains**
+          - user related domain logic
+          - user related use cases
+          - user related ports and adapters
+            - user db gateway
+            - external id db gateway
+        '''
+
+      }
+      component messages {
+        summary 'src/messages/'
+        description '''
+          **Contains**
+          - messaging domain logic
+          - messaging use cases
+          - messaging specific ports and adapters
+            - message db gateway
+        '''
+      }
+      component receipts { // currentry this is core
+        summary 'src/receipts/'
+        description '''
+          **Contains**
+          - receipt and financial domain logic
+          - receipt and agent related use cases
+          - messaging specific ports and adapters
+            - receipt db gateway
+            - agent
+            - OCR
+            - ASR
+        '''
 
         code domain {}
         code application {
-          description 'Use cases (business logic)'
+          summary 'Use cases (business logic)'
         }
         code adapters {
-           description 'Implementations of interfaces in applciaiton/common'
+           summary 'Implementations of interfaces in applciaiton/common'
         }
         code presentation {
-          description 'API endpoints'
+          summary 'API endpoints'
         }
-      } // currentry this is core
+      }
 
     }
 
@@ -79,7 +115,7 @@ model {
 
   // Customer uses the UI
   customer -> ui 'opens in browser'
-  customer -> saas 'enjoys our product'
+  customer -> application 'enjoys our product'
 }
 
 views {
@@ -90,15 +126,23 @@ views {
     include *
   }
 
-  view saas of saas {
+  view application of application {
     include *
 
     style * {
-      opacity 25%
+      opacity 10%
     }
     style customer {
       color muted
     }
   }
 
+  view backend of backend {
+    include *
+    
+    style * {
+      opacity 10%
+      
+    }
+  }
 }
