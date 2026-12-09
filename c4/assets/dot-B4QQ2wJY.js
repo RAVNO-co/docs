@@ -39,19 +39,19 @@ var e=e=>{switch(e){case`index`:return`digraph {
         likec4_level=0,
         margin="0.223,0.223",
         width=4.445];
-    saas [fixedsize=true,
+    application [fixedsize=true,
         height=2.5,
-        label=<<FONT POINT-SIZE="20">Our SaaS</FONT>>,
-        likec4_id=saas,
+        label=<<FONT POINT-SIZE="20">Web application</FONT>>,
+        likec4_id=application,
         likec4_level=0,
         margin="0.223,0.223",
         width=4.445];
-    customer -> saas [arrowhead=normal,
+    customer -> application [arrowhead=normal,
         label=<<TABLE FIXEDSIZE="TRUE" WIDTH="130" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">enjoys our product</FONT></TD></TR></TABLE>>,
-        likec4_id=m64d1q,
+        likec4_id=oyjgac,
         style=dashed];
 }
-`;case`saas`:return`digraph {
+`;case`application`:return`digraph {
     graph [TBbalance=min,
         bgcolor=transparent,
         compound=true,
@@ -60,7 +60,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
         labeljust=l,
         labelloc=t,
         layout=dot,
-        likec4_viewId=saas,
+        likec4_viewId=application,
         nodesep=1.528,
         outputorder=nodesfirst,
         pad=0.209,
@@ -85,12 +85,12 @@ var e=e=>{switch(e){case`index`:return`digraph {
         penwidth=2,
         style=""
     ];
-    subgraph cluster_saas {
+    subgraph cluster_application {
         graph [color="#1b3d88",
             fillcolor="#194b9e",
-            label=<<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>OUR SAAS</B></FONT>>,
+            label=<<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>WEB APPLICATION</B></FONT>>,
             likec4_depth=1,
-            likec4_id=saas,
+            likec4_id=application,
             likec4_level=0,
             margin=40,
             style=filled
@@ -98,63 +98,63 @@ var e=e=>{switch(e){case`index`:return`digraph {
         ui [fixedsize=true,
             height=2.5,
             label=<<FONT POINT-SIZE="20">Frontend</FONT>>,
-            likec4_id="saas.ui",
+            likec4_id="application.ui",
             likec4_level=1,
             margin="0.223,0.223",
             width=4.445];
         lab [fixedsize=true,
             height=2.5,
             label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">ML metrics lab</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">src/metrics</FONT></TD></TR></TABLE>>,
-            likec4_id="saas.lab",
+            likec4_id="application.lab",
             likec4_level=1,
             margin="0.223,0.223",
             width=4.445];
         backend [fixedsize=true,
             height=2.5,
-            label=<<FONT POINT-SIZE="20">Backend Services</FONT>>,
-            likec4_id="saas.backend",
+            label=<<FONT POINT-SIZE="20">Backend</FONT>>,
+            likec4_id="application.backend",
             likec4_level=1,
             margin="0.223,0.223",
             width=4.445];
         queue [fixedsize=true,
             height=2.5,
             label=<<FONT POINT-SIZE="20">Message Queue</FONT>>,
-            likec4_id="saas.queue",
+            likec4_id="application.queue",
             likec4_level=1,
             margin="0.223,0.223",
             width=4.445];
         s3 [fixedsize=true,
             height=2.5,
             label=<<FONT POINT-SIZE="20">Object storage</FONT>>,
-            likec4_id="saas.s3",
+            likec4_id="application.s3",
             likec4_level=1,
             margin="0.223,0.223",
             width=4.445];
         db [fixedsize=true,
             height=2.5,
             label=<<FONT POINT-SIZE="20">Application Database</FONT>>,
-            likec4_id="saas.db",
+            likec4_id="application.db",
             likec4_level=1,
             margin="0.223,0.223",
             width=4.445];
         checkpoints_db [fixedsize=true,
             height=2.5,
             label=<<FONT POINT-SIZE="20">Checkpoints Database</FONT>>,
-            likec4_id="saas.checkpoints_db",
+            likec4_id="application.checkpoints_db",
             likec4_level=1,
             margin="0.223,0.223",
             width=4.445];
         langfuse [fixedsize=true,
             height=2.5,
             label=<<FONT POINT-SIZE="20">LangFuse</FONT>>,
-            likec4_id="saas.langfuse",
+            likec4_id="application.langfuse",
             likec4_level=1,
             margin="0.223,0.223",
             width=4.445];
         sentry [fixedsize=true,
             height=2.5,
             label=<<FONT POINT-SIZE="20">Sentry</FONT>>,
-            likec4_id="saas.sentry",
+            likec4_id="application.sentry",
             likec4_level=1,
             margin="0.223,0.223",
             width=4.445];
@@ -171,52 +171,134 @@ var e=e=>{switch(e){case`index`:return`digraph {
         width=4.445];
     customer -> ui [arrowhead=normal,
         label=<<TABLE FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">opens in browser</FONT></TD></TR></TABLE>>,
-        likec4_id="15thye4",
+        likec4_id="1on425i",
         minlen=1,
         style=dashed];
     ui -> backend [arrowhead=normal,
         label=<<TABLE FIXEDSIZE="TRUE" WIDTH="173" HEIGHT="59" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Fetches info vie REST API<BR/>Exchange messages<BR/>via WebSockets</FONT></TD></TR></TABLE>>,
-        likec4_id="1kezxci",
+        likec4_id=sgynf6,
         style=dashed,
         weight=2];
     ui -> s3 [arrowhead=normal,
         label=<<TABLE FIXEDSIZE="TRUE" WIDTH="228" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Downloads/Uploads files via HTTP</FONT></TD></TR></TABLE>>,
-        likec4_id=mkjety,
+        likec4_id=dtwv9y,
         style=dashed,
         weight=2];
     lab -> langfuse [arrowhead=normal,
         label=<<TABLE FIXEDSIZE="TRUE" WIDTH="224" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Fetch/Save datasets/experiments</FONT></TD></TR></TABLE>>,
-        likec4_id="1jreqzo",
+        likec4_id="7wtnr8",
         minlen=1,
         style=dashed];
     backend -> queue [arrowhead=normal,
         label=<<TABLE FIXEDSIZE="TRUE" WIDTH="202" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Exchange messages via AMQP</FONT></TD></TR></TABLE>>,
-        likec4_id="1pr0g4f",
+        likec4_id="163forj",
         minlen=1,
         style=dashed];
     backend -> s3 [arrowhead=normal,
         label=<<TABLE FIXEDSIZE="TRUE" WIDTH="143" HEIGHT="42" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Requests presigned<BR/>links via HTTP S3 api</FONT></TD></TR></TABLE>>,
-        likec4_id="1xh6axa",
+        likec4_id=sfomku,
         style=dashed];
     backend -> db [arrowhead=normal,
         label=<<TABLE FIXEDSIZE="TRUE" WIDTH="194" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Fetch/Save applicaitons data</FONT></TD></TR></TABLE>>,
-        likec4_id="1xh6ajs",
+        likec4_id=sfom7c,
         minlen=1,
         style=dashed];
     backend -> checkpoints_db [arrowhead=normal,
         label=<<TABLE FIXEDSIZE="TRUE" WIDTH="156" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Fetch/Save agent state</FONT></TD></TR></TABLE>>,
-        likec4_id="1d35i9a",
+        likec4_id="1vos10u",
         minlen=1,
         style=dashed];
     backend -> langfuse [arrowhead=normal,
         label=<<TABLE FIXEDSIZE="TRUE" WIDTH="93" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Sends traces</FONT></TD></TR></TABLE>>,
-        likec4_id="17lbvbj",
+        likec4_id="10ircgf",
         style=dashed];
     backend -> sentry [arrowhead=normal,
         label=<<TABLE FIXEDSIZE="TRUE" WIDTH="93" HEIGHT="25" BORDER="0" CELLPADDING="0" CELLSPACING="0" BGCOLOR="#18191BA0"><TR><TD ALIGN="TEXT" BALIGN="LEFT"><FONT POINT-SIZE="14">Sends traces</FONT></TD></TR></TABLE>>,
-        likec4_id="19egaa1",
+        likec4_id="102fp8p",
         minlen=1,
         style=dashed];
+}
+`;case`backend`:return`digraph {
+    graph [TBbalance=min,
+        bgcolor=transparent,
+        compound=true,
+        fontname=Arial,
+        fontsize=20,
+        labeljust=l,
+        labelloc=t,
+        layout=dot,
+        likec4_viewId=backend,
+        nodesep=1.528,
+        outputorder=nodesfirst,
+        pad=0.209,
+        rankdir=TB,
+        ranksep=1.667,
+        splines=spline
+    ];
+    node [color="#2563eb",
+        fillcolor="#3b82f6",
+        fontcolor="#eff6ff",
+        fontname=Arial,
+        label="\\N",
+        penwidth=0,
+        shape=rect,
+        style=filled
+    ];
+    edge [arrowsize=0.75,
+        color="#8D8D8D",
+        fontcolor="#C9C9C9",
+        fontname=Arial,
+        fontsize=14,
+        penwidth=2,
+        style=""
+    ];
+    subgraph cluster_backend {
+        graph [color="#1b3d88",
+            fillcolor="#194b9e",
+            label=<<FONT POINT-SIZE="11" COLOR="#bfdbfeb3"><B>BACKEND</B></FONT>>,
+            likec4_depth=1,
+            likec4_id="application.backend",
+            likec4_level=0,
+            margin=40,
+            style=filled
+        ];
+        {
+            graph [rank=same];
+            core [fixedsize=true,
+                height=2.5,
+                label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">core</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">src/core/</FONT></TD></TR></TABLE>>,
+                likec4_id="application.backend.core",
+                likec4_level=1,
+                margin="0.223,0.223",
+                width=4.445];
+            users [fixedsize=true,
+                height=2.5,
+                label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">users</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">src/users/</FONT></TD></TR></TABLE>>,
+                likec4_id="application.backend.users",
+                likec4_level=1,
+                margin="0.223,0.223",
+                width=4.445];
+        }
+        {
+            graph [rank=same];
+            messages [fixedsize=true,
+                height=2.5,
+                label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">messages</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">src/messages/</FONT></TD></TR></TABLE>>,
+                likec4_id="application.backend.messages",
+                likec4_level=1,
+                margin="0.223,0.223",
+                width=4.445];
+            receipts [fixedsize=true,
+                height=2.5,
+                label=<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="4"><TR><TD><FONT POINT-SIZE="20">receipts</FONT></TD></TR><TR><TD><FONT POINT-SIZE="15" COLOR="#bfdbfe">src/receipts/</FONT></TD></TR></TABLE>>,
+                likec4_id="application.backend.receipts",
+                likec4_level=1,
+                margin="0.223,0.223",
+                width=4.445];
+        }
+        core -> messages [style=invis];
+    }
+    users -> receipts [style=invis];
 }
 `;default:throw Error(`Unknown viewId: `+e)}},t=e=>{switch(e){case`index`:return`<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
@@ -234,15 +316,15 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <text xml:space="preserve" text-anchor="start" x="116.68" y="-418" font-family="Arial" font-size="20.00" fill="#eff6ff">Customer</text>
 <text xml:space="preserve" text-anchor="start" x="42.06" y="-395" font-family="Arial" font-size="15.00" fill="#bfdbfe">The regular customer of the system</text>
 </g>
-<!-- saas -->
+<!-- application -->
 <g id="node2" class="node">
-<title>saas</title>
+<title>application</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="320.04,-180 0,-180 0,0 320.04,0 320.04,-180"/>
-<text xml:space="preserve" text-anchor="start" x="116.11" y="-82" font-family="Arial" font-size="20.00" fill="#eff6ff">Our SaaS</text>
+<text xml:space="preserve" text-anchor="start" x="88.87" y="-82" font-family="Arial" font-size="20.00" fill="#eff6ff">Web application</text>
 </g>
-<!-- customer&#45;&gt;saas -->
+<!-- customer&#45;&gt;application -->
 <g id="edge1" class="edge">
-<title>customer&#45;&gt;saas</title>
+<title>customer&#45;&gt;application</title>
 <path fill="none" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="5,2" d="M160.02,-325.31C160.02,-283.47 160.02,-233.39 160.02,-190.28"/>
 <polygon fill="#8d8d8d" stroke="#8d8d8d" stroke-width="2" points="162.65,-190.3 160.02,-182.8 157.4,-190.3 162.65,-190.3"/>
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="160.02,-240 160.02,-265 290.02,-265 290.02,-240 160.02,-240"/>
@@ -250,7 +332,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
 </g>
 </g>
 </svg>
-`;case`saas`:return`<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+`;case`application`:return`<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
 <!-- Generated by graphviz version 16.1.0 (0)
@@ -260,9 +342,9 @@ var e=e=>{switch(e){case`index`:return`digraph {
  viewBox="0.00 0.00 2596.00 1293.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 1278.25)">
 <g id="clust1" class="cluster">
-<title>cluster_saas</title>
+<title>cluster_application</title>
 <polygon fill="#194b9e" stroke="#1b3d88" points="8,-8 8,-990.2 2558,-990.2 2558,-8 8,-8"/>
-<text xml:space="preserve" text-anchor="start" x="16" y="-977.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">OUR SAAS</text>
+<text xml:space="preserve" text-anchor="start" x="16" y="-977.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">WEB APPLICATION</text>
 </g>
 <!-- ui -->
 <g id="node1" class="node">
@@ -281,7 +363,7 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <g id="node3" class="node">
 <title>backend</title>
 <polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="987.02,-570 666.98,-570 666.98,-390 987.02,-390 987.02,-570"/>
-<text xml:space="preserve" text-anchor="start" x="746.96" y="-472" font-family="Arial" font-size="20.00" fill="#eff6ff">Backend Services</text>
+<text xml:space="preserve" text-anchor="start" x="788.08" y="-472" font-family="Arial" font-size="20.00" fill="#eff6ff">Backend</text>
 </g>
 <!-- queue -->
 <g id="node4" class="node">
@@ -409,6 +491,52 @@ var e=e=>{switch(e){case`index`:return`digraph {
 <polygon fill="#18191b" fill-opacity="0.627451" stroke="none" points="302,-998.2 302,-1023.2 422,-1023.2 422,-998.2 302,-998.2"/>
 <text xml:space="preserve" text-anchor="start" x="302" y="-1009.2" font-family="Arial" font-size="14.00" fill="#c9c9c9">opens in browser</text>
 </g>
+</g>
+</svg>
+`;case`backend`:return`<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 16.1.0 (0)
+ -->
+<!-- Pages: 1 -->
+<svg width="876pt" height="627pt"
+ viewBox="0.00 0.00 876.00 627.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(15.05 612.25)">
+<g id="clust1" class="cluster">
+<title>cluster_backend</title>
+<polygon fill="#194b9e" stroke="#1b3d88" points="8,-8 8,-589.2 838,-589.2 838,-8 8,-8"/>
+<text xml:space="preserve" text-anchor="start" x="16" y="-576.3" font-family="Arial" font-weight="bold" font-size="11.00" fill="#bfdbfe" fill-opacity="0.701961">BACKEND</text>
+</g>
+<!-- core -->
+<g id="node1" class="node">
+<title>core</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="368.02,-528 47.98,-528 47.98,-348 368.02,-348 368.02,-528"/>
+<text xml:space="preserve" text-anchor="start" x="188.55" y="-441" font-family="Arial" font-size="20.00" fill="#eff6ff">core</text>
+<text xml:space="preserve" text-anchor="start" x="179.25" y="-418" font-family="Arial" font-size="15.00" fill="#bfdbfe">src/core/</text>
+</g>
+<!-- users -->
+<g id="node2" class="node">
+<title>users</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="798.02,-528 477.98,-528 477.98,-348 798.02,-348 798.02,-528"/>
+<text xml:space="preserve" text-anchor="start" x="613.55" y="-441" font-family="Arial" font-size="20.00" fill="#eff6ff">users</text>
+<text xml:space="preserve" text-anchor="start" x="605.5" y="-418" font-family="Arial" font-size="15.00" fill="#bfdbfe">src/users/</text>
+</g>
+<!-- messages -->
+<g id="node3" class="node">
+<title>messages</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="368.02,-228 47.98,-228 47.98,-48 368.02,-48 368.02,-228"/>
+<text xml:space="preserve" text-anchor="start" x="162.42" y="-141" font-family="Arial" font-size="20.00" fill="#eff6ff">messages</text>
+<text xml:space="preserve" text-anchor="start" x="159.65" y="-118" font-family="Arial" font-size="15.00" fill="#bfdbfe">src/messages/</text>
+</g>
+<!-- receipts -->
+<g id="node4" class="node">
+<title>receipts</title>
+<polygon fill="#3b82f6" stroke="#2563eb" stroke-width="0" points="798.02,-228 477.98,-228 477.98,-48 798.02,-48 798.02,-228"/>
+<text xml:space="preserve" text-anchor="start" x="602.99" y="-141" font-family="Arial" font-size="20.00" fill="#eff6ff">receipts</text>
+<text xml:space="preserve" text-anchor="start" x="597.57" y="-118" font-family="Arial" font-size="15.00" fill="#bfdbfe">src/receipts/</text>
+</g>
+<!-- core&#45;&gt;messages -->
+<!-- users&#45;&gt;receipts -->
 </g>
 </svg>
 `;default:throw Error(`Unknown viewId: `+e)}};export{e as dotSource,t as svgSource};
